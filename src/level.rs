@@ -76,6 +76,12 @@ impl Level {
         !matches!(self.tile_at(col, row), Tile::Empty)
     }
 
+    pub fn set_tile_at(&mut self, col: i32, row: i32, t: Tile) {
+        if col < 0 || row < 0 || (col as u32) >= self.width || (row as u32) >= self.height { return; }
+        let idx = (row as u32 * self.width + col as u32) as usize;
+        self.tiles[idx] = t;
+    }
+
     pub fn world_width_px(&self) -> i32 {
         self.width as i32 * TILE_SIZE
     }
@@ -266,5 +272,23 @@ mod tests {
             assert_eq!(level.tile_at(50, row), Tile::Pipe);
             assert_eq!(level.tile_at(80, row), Tile::Pipe);
         }
+    }
+
+    #[test]
+    fn set_tile_at_mutates_existing_tile() {
+        let mut level = Level::from_ascii(&[b"G"]);
+        assert_eq!(level.tile_at(0, 0), Tile::Ground);
+        level.set_tile_at(0, 0, Tile::Brick);
+        assert_eq!(level.tile_at(0, 0), Tile::Brick);
+    }
+
+    #[test]
+    fn set_tile_at_out_of_bounds_is_noop() {
+        let mut level = Level::from_ascii(&[b"G"]);
+        level.set_tile_at(-1, 0, Tile::Brick);
+        level.set_tile_at(0, -1, Tile::Brick);
+        level.set_tile_at(5, 0, Tile::Brick);
+        level.set_tile_at(0, 5, Tile::Brick);
+        assert_eq!(level.tile_at(0, 0), Tile::Ground);
     }
 }
