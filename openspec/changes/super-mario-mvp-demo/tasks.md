@@ -1,14 +1,14 @@
 ## 1. Project scaffolding
 
-- [ ] 1.1 Add `macroquad = "0.4"`, `rand = "0.8"` and an audio crate (using `macroquad::audio` if sufficient) to `Cargo.toml`
-- [ ] 1.2 Create directory layout `src/{entities,resources}` and `assets/{sprites,tiles,audio}` with placeholder README files documenting CC0 sources
-- [ ] 1.3 Download / vendor CC0 pixel assets (Mario + Goomba + tile set + BGM + jump/stomp/coin/death SFX) into `assets/` and document source URLs in `assets/README.md`
-- [ ] 1.4 Add `README.md` at repo root with `cargo run` instructions, controls, and asset attribution
+- [x] 1.1 Add `macroquad = "0.4"`, `rand = "0.8"` and an audio crate (using `macroquad::audio` if sufficient) to `Cargo.toml`
+- [x] 1.2 Create directory layout `src/{entities,resources}` and `assets/{sprites,tiles,audio}` with placeholder README files documenting CC0 sources
+- [x] 1.3 Download / vendor CC0 pixel assets (Mario + Goomba + tile set + BGM + jump/stomp/coin/death SFX) into `assets/` and document source URLs in `assets/README.md`
+- [x] 1.4 Add `README.md` at repo root with `cargo run` instructions, controls, and asset attribution
 
 ## 2. Math, physics and collision (TDD)
 
-- [ ] 2.1 Write `src/math.rs` with `Vec2 { x, y }` and `Rect { x, y, w, h }` types plus `intersects` and `translated_by` methods
-- [ ] 2.2 Add `tests` for `Vec2` / `Rect` (addition, intersection, translation)
+- [x] 2.1 Write `src/math.rs` with `Vec2 { x, y }` and `Rect { x, y, w, h }` types plus `intersects` and `translated_by` methods
+- [x] 2.2 Add `tests` for `Vec2` / `Rect` (addition, intersection, translation)
 - [ ] 2.3 Write `src/physics.rs` exposing gravity constants, `apply_gravity`, `clamp_fall_speed`, `apply_friction`, `cut_jump_if_button_released`
 - [ ] 2.4 Write unit tests for gravity accumulation, fall-speed clamp, friction decay, and jump-cut behaviour
 - [ ] 2.5 Write `src/collision.rs` with `is_solid_at(level, world_x, world_y)`, `resolve_horizontal(entity, level)` and `resolve_vertical(entity, level)`
