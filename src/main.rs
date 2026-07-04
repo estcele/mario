@@ -1,5 +1,5 @@
-mod entities;
 mod collision;
+mod entities;
 mod input;
 mod level;
 mod math;

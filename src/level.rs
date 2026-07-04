@@ -96,6 +96,33 @@ impl Level {
         }
         rects
     }
+
+    pub fn solid_tile_rects(&self) -> Vec<Rect> {
+        let mut out = Vec::new();
+        for row in 0..self.height as i32 {
+            for col in 0..self.width as i32 {
+                if self.is_solid_at(col, row) {
+                    out.push(Rect::new(
+                        (col * TILE_SIZE) as f32,
+                        (row * TILE_SIZE) as f32,
+                        TILE_SIZE as f32,
+                        TILE_SIZE as f32,
+                    ));
+                }
+            }
+        }
+        out
+    }
+}
+
+pub fn fixture_level() -> Level {
+    Level::from_ascii(&[
+        b".....",
+        b".....",
+        b"..G..",
+        b"..G..",
+        b"GGGGG",
+    ])
 }
 
 pub const STARTING_AREA: &[&[u8]] = &[
