@@ -11,12 +11,12 @@ pub struct AudioResources {
     pub bgm_playing: bool,
 }
 
-const BGM_BYTES: &[u8] = include_bytes!("../assets/audio/bgm.ogg");
-const JUMP_BYTES: &[u8] = include_bytes!("../assets/audio/jump.ogg");
-const STOMP_BYTES: &[u8] = include_bytes!("../assets/audio/stomp.ogg");
-const COIN_BYTES: &[u8] = include_bytes!("../assets/audio/coin.ogg");
-const BREAK_BYTES: &[u8] = include_bytes!("../assets/audio/break.ogg");
-const DEATH_BYTES: &[u8] = include_bytes!("../assets/audio/death.ogg");
+const BGM_BYTES: &[u8] = include_bytes!("../assets/audio/bgm.wav");
+const JUMP_BYTES: &[u8] = include_bytes!("../assets/audio/jump.wav");
+const STOMP_BYTES: &[u8] = include_bytes!("../assets/audio/stomp.wav");
+const COIN_BYTES: &[u8] = include_bytes!("../assets/audio/coin.wav");
+const BREAK_BYTES: &[u8] = include_bytes!("../assets/audio/break.wav");
+const DEATH_BYTES: &[u8] = include_bytes!("../assets/audio/death.wav");
 
 pub async fn init_audio() -> AudioResources {
     AudioResources {
