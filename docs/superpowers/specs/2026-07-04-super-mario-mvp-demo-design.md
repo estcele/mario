@@ -2,6 +2,8 @@
 comet_change: super-mario-mvp-demo
 role: technical-design
 canonical_spec: openspec
+archived-with: 2026-07-04-super-mario-mvp-demo
+status: final
 ---
 
 # Super Mario MVP Demo — Technical Design

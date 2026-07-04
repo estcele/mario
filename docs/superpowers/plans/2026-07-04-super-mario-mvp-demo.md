@@ -2,6 +2,7 @@
 change: super-mario-mvp-demo
 design-doc: docs/superpowers/specs/2026-07-04-super-mario-mvp-demo-design.md
 base-ref: 4b825dc642cb6eb9a060e54bf8d69288fbee4904
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 # Super Mario MVP Demo Implementation Plan
@@ -71,6 +72,7 @@ Subagents may execute independent modules in the same layer **in parallel**.
 | `tests/integration_mario_goomba.rs` | Stomp + side-contact scenarios |
 | `tests/integration_question_block.rs` | Question block → coin flow |
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ## Layer 0 — Foundations (parallelizable)
@@ -142,6 +144,7 @@ git commit -m "chore: scaffold crate with macroquad 0.4 and asset directories"
 - All directories exist; `assets/README.md` documents CC0 sources.
 - One commit on the feature branch.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 2: `math` module — Vec2 + Rect (TDD)
@@ -249,6 +252,7 @@ git commit -m "feat(math): add Vec2 and Rect with AABB intersection"
 
 **Acceptance:** `cargo test math::` green; coverage 100% of API surface.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 3: `audio` module — resource wrapper (no TDD, manual smoke)
@@ -319,6 +323,7 @@ git commit -m "feat(audio): add resource wrapper for SFX and BGM"
 
 **Acceptance:** `cargo build` succeeds. No tests (manual smoke in Task 27).
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 4: `render` module — atlas loader and draw helpers (no TDD, manual smoke)
@@ -399,6 +404,7 @@ git commit -m "feat(render): scaffold atlas loader and draw_frame stub" # only w
 
 **Acceptance:** Module compiles when `Game`/`Level`/`Tile` types are in place; manual smoke verifies rendering in Task 27.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ## Layer 1 — Depends on math (parallelizable)
@@ -527,6 +533,7 @@ git commit -m "feat(physics): gravity, friction, jump-cut helpers"
 
 **Acceptance:** All physics tests green.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 6: `level` module — Level struct, Tile enum, ASCII parser (TDD)
@@ -665,6 +672,7 @@ git commit -m "feat(level): ASCII parser, tile enum, fixture grid"
 
 **Acceptance:** All tests pass; `is_solid_at` matches spec scenarios; grid parses to expected `Tile` values.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 7: `input` module — edge detection (TDD)
@@ -786,6 +794,7 @@ git commit -m "feat(input): keyboard mapping with rising-edge detection"
 
 **Acceptance:** `jump_pressed` true exactly on the transition tick; spec `input` scenarios satisfied.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ## Layer 2 — Depends on physics, level (parallelizable)
@@ -940,6 +949,7 @@ git commit -m "feat(collision): axis-separated AABB resolution"
 
 **Acceptance:** `resolve_horizontal` zeros vel and clamps; `resolve_vertical` sets `grounded`; ceiling bounce zeroed.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 9: `entities/mario` — Mario state machine (TDD-light)
@@ -1124,6 +1134,7 @@ git commit -m "feat(mario): state machine, movement, jump, death, stomp-bounce"
 
 **Acceptance:** State transitions match `player-mario` and `physics-and-collision` specs.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 10: `entities/goomba` — patrol + stomp (TDD)
@@ -1259,6 +1270,7 @@ git commit -m "feat(goomba): patrol with wall/ledge reversal and stomp squish"
 
 **Acceptance:** Spec `enemy-goomba` scenarios satisfied (wall reversal, ledge reversal, stomp, side contact — side contact handled in `state.rs`).
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 11: `entities/coin` — pop-up animation (TDD)
@@ -1347,6 +1359,7 @@ git commit -m "feat(coin): pop-up animation with auto-expire"
 
 **Acceptance:** Spec `pickups-coins` animation scenario satisfied.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ## Layer 3 — Depends on entities
@@ -1463,6 +1476,7 @@ git commit -m "feat(tile-event): question→coin, brick-break helpers"
 
 **Acceptance:** Spec `tile-interaction` scenarios satisfied.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 13: `state` — AppState + Game + integration glue (TDD)
@@ -1653,6 +1667,7 @@ git commit -m "feat(state): Game lifecycle, collision resolution, camera clamp"
 
 **Acceptance:** `Game::reset` round-trips, last-life death → `GameOver`, spec `game-state` scenarios covered.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ## Layer 4 — Wiring
@@ -1694,6 +1709,7 @@ git commit -m "feat(state): emit GameEvents for audio playback"
 
 **Acceptance:** `state.rs` exposes events; no macroquad import inside `state.rs`.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 15: `app.rs` — main loop
@@ -1773,6 +1789,7 @@ git commit -m "feat(app): fixed-step main loop with audio event routing"
 
 **Acceptance:** Compiles. Smoke-tested in Task 27.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 16: `main.rs` — binary entry
@@ -1804,6 +1821,7 @@ git commit -m "feat(main): wire binary entry to app::run"
 
 **Acceptance:** `cargo run` opens a window.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ## Verification
@@ -1881,6 +1899,7 @@ git commit -m "test: integration — mario stomps goomba, side contact kills"
 
 **Acceptance:** Spec `enemy-goomba` scenarios enforced at integration level.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 18: Integration tests — Question block → coin
@@ -1923,6 +1942,7 @@ git commit -m "test: integration — question block → coin flow"
 
 **Acceptance:** Spec `tile-interaction` first-hit / no-repeat scenarios enforced.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 19: `cargo build` + `cargo test` final pass
@@ -1945,6 +1965,7 @@ If any test required code changes since Task 13, amend into the relevant module'
 
 **Acceptance:** Clean `cargo test` run.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ### Task 20: Manual smoke test + README polish
@@ -1976,6 +1997,7 @@ git commit -m "docs: finalize README controls and known limitations"
 
 **Acceptance:** `cargo run` plays end-to-end; README accurate.
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ## Parallelization Matrix
@@ -2001,6 +2023,7 @@ Subagent dispatch plan (matches design doc §8 table):
 | 6     | integration_mario_goomba (T17), integration_question_block (T18) |
 | 7     | full build + test (T19), manual smoke + README (T20) |
 
+archived-with: 2026-07-04-super-mario-mvp-demo
 ---
 
 ## Self-Review (post-write)

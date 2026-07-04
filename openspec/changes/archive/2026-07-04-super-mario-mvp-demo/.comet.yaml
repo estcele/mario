@@ -17,6 +17,6 @@ verification_report: docs/superpowers/reports/2026-07-04-super-mario-mvp-demo-ve
 branch_status: handled
 created_at: 2026-07-04
 verified_at: 2026-07-04
-archived: false
+archived: true
 handoff_context: openspec/changes/super-mario-mvp-demo/.comet/handoff/design-context.json
 handoff_hash: 695ee0870bf5cd46240247812eeb276f8ac987ffe7e48ffd76c2091e3864b3aa
