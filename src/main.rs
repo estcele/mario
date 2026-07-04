@@ -1,3 +1,5 @@
+mod app;
+mod audio;
 mod collision;
 mod entities;
 mod input;
@@ -8,5 +10,5 @@ mod render;
 mod state;
 
 fn main() {
-    println!("Hello, world!");
+    macroquad::Window::new("Super Mario MVP", async { app::run().await });
 }
