@@ -1,6 +1,6 @@
-use crate::audio::{self, AudioResources};
+use crate::audio;
 use crate::input::{poll_input, Input};
-use crate::render::{self, RenderResources};
+use crate::render;
 use crate::state::{AppState, Game, GameEvent};
 
 pub const FIXED_DT: f32 = 1.0 / 60.0;
