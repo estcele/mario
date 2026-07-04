@@ -11,8 +11,8 @@
 - [x] 2.2 Add `tests` for `Vec2` / `Rect` (addition, intersection, translation)
 - [x] 2.3 Write `src/physics.rs` exposing gravity constants, `apply_gravity`, `clamp_fall_speed`, `apply_friction`, `cut_jump_if_button_released`
 - [x] 2.4 Write unit tests for gravity accumulation, fall-speed clamp, friction decay, and jump-cut behaviour
-- [ ] 2.5 Write `src/collision.rs` with `is_solid_at(level, world_x, world_y)`, `resolve_horizontal(entity, level)` and `resolve_vertical(entity, level)`
-- [ ] 2.6 Write unit tests for `is_solid_at` and resolve behaviours against a fixture level (ground, brick, question, empty)
+- [x] 2.5 Write `src/collision.rs` with `is_solid_at(level, world_x, world_y)`, `resolve_horizontal(entity, level)` and `resolve_vertical(entity, level)`
+- [x] 2.6 Write unit tests for `is_solid_at` and resolve behaviours against a fixture level (ground, brick, question, empty)
 
 ## 3. Level data
 
@@ -22,9 +22,9 @@
 
 ## 4. Entities (Mario, Goomba, coins)
 
-- [ ] 4.1 Implement `src/entities/mario.rs` with `Mario` struct, `MarioState { Idle, Run, Jump, Fall, Dead }` enum, and `update` / `draw` methods satisfying `player-mario` and `physics-and-collision` specs
-- [ ] 4.2 Implement `src/entities/goomba.rs` with `Goomba` struct, patrol logic, ledge detection, and stomp/death behaviour satisfying `enemy-goomba` spec
-- [ ] 4.3 Implement `src/entities/coin.rs` with `Coin` struct, pop-up animation, auto-collect behaviour satisfying `pickups-coins` spec
+- [x] 4.1 Implement `src/entities/mario.rs` with `Mario` struct, `MarioState { Idle, Run, Jump, Fall, Dead }` enum, and `update` / `draw` methods satisfying `player-mario` and `physics-and-collision` specs
+- [x] 4.2 Implement `src/entities/goomba.rs` with `Goomba` struct, patrol logic, ledge detection, and stomp/death behaviour satisfying `enemy-goomba` spec
+- [x] 4.3 Implement `src/entities/coin.rs` with `Coin` struct, pop-up animation, auto-collect behaviour satisfying `pickups-coins` spec
 - [ ] 4.4 Write integration tests for `Mario` + `Goomba` interaction (stomp kills, side contact kills) and for question-block → coin flow
 
 ## 5. Game state and HUD
