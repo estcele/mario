@@ -1,0 +1,24 @@
+{
+  "change": "super-mario-mvp-demo",
+  "phase": "design",
+  "mode": "compact",
+  "canonical_spec": "openspec",
+  "generated_by": "comet-handoff.sh",
+  "context_hash": "695ee0870bf5cd46240247812eeb276f8ac987ffe7e48ffd76c2091e3864b3aa",
+  "files": [
+    { "path": "openspec/changes/super-mario-mvp-demo/proposal.md", "sha256": "23a8e0a1c75725ad234e36f8dbfc97a6bc7c3e0550920146b1fa10bdb4a5fc27" },
+    { "path": "openspec/changes/super-mario-mvp-demo/design.md", "sha256": "1f010da591e43ee12e2daabd9cbd4d32aefa52e12251e954e1a8efcc42187a53" },
+    { "path": "openspec/changes/super-mario-mvp-demo/tasks.md", "sha256": "dc4c65e3ae1a4e9ec7357e445218b7b1d03497f4f240e5dcb3278dec625d8603" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/audio/spec.md", "sha256": "30fcec9f62517dd4a322089872a1e06e31bc2f6e6ea54c15dbbbc63356d09fe9" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/enemy-goomba/spec.md", "sha256": "882a2c696f0d3054bed469f924ae853a3dd0a1a920410c29314f2918387df26f" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/game-loop/spec.md", "sha256": "d9077b94fb0c24b76c88daae1f80b4cd1d03e80b1e3cc0a4ddd3d2b38a020daf" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/game-state/spec.md", "sha256": "b962de282d4d050eacdd49658899437f2f848f1a3cc8c4474d00c6d813e4463a" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/input/spec.md", "sha256": "5b4d3bd7ddacc76b7028f45783546e1cbb6424438bd24ed002eb8a58932abf40" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/level-data/spec.md", "sha256": "620d8a9d12be833ef434a119698e68beeb039b829f663f3571f11f0962e44068" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/physics-and-collision/spec.md", "sha256": "bae4de1004805de27f86dde16e12d4420205e37f4157d8c56091efcb45d272c1" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/pickups-coins/spec.md", "sha256": "992fbbd0e5dc794e0ba758afa01d4778df69a09fd20a6a80fe05ae6ce673dac5" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/player-mario/spec.md", "sha256": "e5e36b7a2b9afda5b57c003f5bab08a9486eb8c0707fa8bfafbc560a55ad7556" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/rendering/spec.md", "sha256": "cbf30e622a165b17d187c1d8cf35de4a40b06bfa3d67840a6ab325cd64dfd610" },
+    { "path": "openspec/changes/super-mario-mvp-demo/specs/tile-interaction/spec.md", "sha256": "f8b8e4d4fa9b2527171f7d422567a40f109bf0df41d8e9623e3928384361702d" }
+  ]
+}
