@@ -9,16 +9,16 @@
 
 - [x] 2.1 Write `src/math.rs` with `Vec2 { x, y }` and `Rect { x, y, w, h }` types plus `intersects` and `translated_by` methods
 - [x] 2.2 Add `tests` for `Vec2` / `Rect` (addition, intersection, translation)
-- [ ] 2.3 Write `src/physics.rs` exposing gravity constants, `apply_gravity`, `clamp_fall_speed`, `apply_friction`, `cut_jump_if_button_released`
-- [ ] 2.4 Write unit tests for gravity accumulation, fall-speed clamp, friction decay, and jump-cut behaviour
+- [x] 2.3 Write `src/physics.rs` exposing gravity constants, `apply_gravity`, `clamp_fall_speed`, `apply_friction`, `cut_jump_if_button_released`
+- [x] 2.4 Write unit tests for gravity accumulation, fall-speed clamp, friction decay, and jump-cut behaviour
 - [ ] 2.5 Write `src/collision.rs` with `is_solid_at(level, world_x, world_y)`, `resolve_horizontal(entity, level)` and `resolve_vertical(entity, level)`
 - [ ] 2.6 Write unit tests for `is_solid_at` and resolve behaviours against a fixture level (ground, brick, question, empty)
 
 ## 3. Level data
 
-- [ ] 3.1 Implement `src/level.rs` defining `Level` struct, tile enums (`Ground`, `Brick`, `Question`, `Pipe`, `Empty`), ASCII grid constant for the starting area (~200x14)
-- [ ] 3.2 Implement `Level::from_ascii(grid: &[&[u8]])` and `Level::tile_at(world_x, world_y)`
-- [ ] 3.3 Write unit tests for parsing each tile character and for out-of-bounds returning `Empty`
+- [x] 3.1 Implement `src/level.rs` defining `Level` struct, tile enums (`Ground`, `Brick`, `Question`, `Pipe`, `Empty`), ASCII grid constant for the starting area (~200x14)
+- [x] 3.2 Implement `Level::from_ascii(grid: &[&[u8]])` and `Level::tile_at(world_x, world_y)`
+- [x] 3.3 Write unit tests for parsing each tile character and for out-of-bounds returning `Empty`
 
 ## 4. Entities (Mario, Goomba, coins)
 
