@@ -50,12 +50,14 @@ pub fn draw_frame(game: &Game, res: &RenderResources) {
     set_camera(&res.camera);
     clear_background(res.bg_color);
 
+    fn flip_y(y: f32, h: f32) -> f32 { INTERNAL_H - y - h }
+
     for row in 0..game.level.height as i32 {
         for col in 0..game.level.width as i32 {
             let tile = game.level.tile_at(col, row);
             if tile == Tile::Empty { continue; }
             let x = col as f32 * TILE_SIZE as f32 - game.camera_x;
-            let y = row as f32 * TILE_SIZE as f32;
+            let y = flip_y(row as f32 * TILE_SIZE as f32, TILE_SIZE as f32);
             let color = match tile {
                 Tile::Ground => Color::new(0.45, 0.30, 0.10, 1.0),
                 Tile::Brick => Color::new(0.70, 0.40, 0.20, 1.0),
@@ -70,20 +72,20 @@ pub fn draw_frame(game: &Game, res: &RenderResources) {
     for c in &game.coins {
         if c.state == CoinState::Collected { continue; }
         let x = c.rect.x - game.camera_x;
-        let y = c.rect.y;
+        let y = flip_y(c.rect.y, c.rect.h);
         draw_rectangle(x, y, c.rect.w, c.rect.h, Color::new(1.0, 0.85, 0.10, 1.0));
     }
 
     for g in &game.goombas {
         if g.state == GoombaState::Dead { continue; }
         let x = g.rect.x - game.camera_x;
-        let y = g.rect.y;
+        let y = flip_y(g.rect.y, g.rect.h);
         let color = if g.state == GoombaState::Squish { Color::new(0.4, 0.2, 0.1, 1.0) } else { Color::new(0.55, 0.30, 0.10, 1.0) };
         draw_rectangle(x, y, g.rect.w, g.rect.h, color);
     }
 
     let mx = game.mario.rect.x - game.camera_x;
-    let my = game.mario.rect.y;
+    let my = flip_y(game.mario.rect.y, game.mario.rect.h);
     let mario_color = if game.mario.state == MarioState::Dead { Color::new(0.5, 0.5, 0.5, 1.0) } else { Color::new(0.95, 0.10, 0.10, 1.0) };
     draw_rectangle(mx, my, game.mario.rect.w, game.mario.rect.h, mario_color);
 
