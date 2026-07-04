@@ -1,6 +1,13 @@
 use crate::level::Level;
 use crate::math::Rect;
 
+fn overlaps(a: Rect, b: Rect) -> bool {
+    a.x < b.x + b.w
+        && a.x + a.w > b.x
+        && a.y < b.y + b.h
+        && a.y + a.h > b.y
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum HitSide {
     Left,
@@ -24,7 +31,7 @@ pub fn resolve_horizontal(
 ) -> HitInfo {
     let candidate = Rect::new(rect.x + *vel_x * dt, rect.y, rect.w, rect.h);
     for tile in level.solid_tile_rects() {
-        if candidate.intersects(tile) {
+        if overlaps(candidate, tile) {
             if *vel_x > 0.0 {
                 rect.x = tile.x - rect.w;
             } else if *vel_x < 0.0 {
@@ -57,7 +64,7 @@ pub fn resolve_vertical(
 ) -> HitInfo {
     let candidate = Rect::new(rect.x, rect.y + *vel_y * dt, rect.w, rect.h);
     for tile in level.solid_tile_rects() {
-        if candidate.intersects(tile) {
+        if overlaps(candidate, tile) {
             if *vel_y > 0.0 {
                 rect.y = tile.y - rect.h;
                 *grounded = true;
